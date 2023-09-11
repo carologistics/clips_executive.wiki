@@ -7,7 +7,7 @@ To install it after building use:  ``sudo make install``
 ## Launching an Agent
 Use the command `ros2 launch` to run the project. Set up a launch file for your specific agent in the bringup, and run: `ros2 launch cx_bringup <launch-file>`. Do not forget to define the spec you plan on using in the config file you are defining in the launch script, or to adapt the default `clips_executive.yaml`.
 
-## Setting up a new Agent 
+## Setup Steps
 When setting up a new agent in the ROS CX, we need to follow a sequence of steps.
 - Set up a CLIPS spec which defines which files to load and how the action mapping looks like
 - Create a ROS launch file that specifies the parameters and nodes to start
