@@ -1,20 +1,29 @@
-## Building the Project
-To build the project we can just run `colcon build --symlink-install` in the project directory, or (preferably) in the *workspace* directory. We use the `symlink-install` flag, so that script files (e.g., launch files), or CLIPS files, do not require a new build to be updated after making changes.
-#### CLIPS PDDL Parser
-We run the local version of the CLIPS PDDL parser, so no package is installed that provides that capabilities. 
-
-To install it after building use:  ``sudo make install``
-## Launching an Agent
-Use the command `ros2 launch` to run the project. Set up a launch file for your specific agent in the bringup, and run: `ros2 launch cx_bringup <launch-file>`. Do not forget to define the spec you plan on using in the config file you are defining in the launch script, or to adapt the default `clips_executive.yaml`.
-
 ## Setup Steps
 When setting up a new agent in the ROS CX, we need to follow a sequence of steps.
+- Create a ros2 package for your agent
 - Set up a CLIPS spec which defines which files to load and how the action mapping looks like
 - Create a ROS launch file that specifies the parameters and nodes to start
 - Create a PDDL domain description for integrated planning
 - Create the CLIPS files that describe your actual agent behaviour
 - Implement skills and define the action mappings to be used 
-#### CLIPS Files
+
+### Package setup
+
+Here we will create a new workspace 
+
+```bash
+mkdir -p ~/tutorial_ws/src
+cd ~/tutorial_ws/src
+ros2 pkg create --build-type ament_cmake tutorial_agent
+```
+
+TODO: continue
+
+#### package structure
+
+
+### CLIPS Files
+
 In a first step, we need to create the CLIPS files that we will use to program our agent. While technically it should be possible to put these anywhere with proper pathing, I had limited success with that. Therefore, the most reliable way is to put them into the directory:
 
 `cx_clips_executive/src/cx_clips_executive/clips/`
@@ -63,7 +72,7 @@ specs:
 	  say-hello: say{text="Hello ?(name)y", wait=true}
 ```
 
-#### PDDL and Planning Integration
+### PDDL and Planning Integration
 The CX is designed to integrate natively with domain descriptions provided in PDDL. Recall the PDDL file loaded using `parse-pddl-domain` from above. The domain description provided in the PDDL file is used two-fold. On the CLIPS side, it populates `domain-object-type` and `domain-predicate` facts, which the possible object types and predicates, as relevant to planning. On the planner side, it provides the planning domain definition as usual with PDDL. The planning problem instance is defined by the current state of our world knowledge (i.e., the `domain-fact` and `domain-object` facts) and by the planning goal passed on call:
 
 ```CLIPS
@@ -92,7 +101,7 @@ rclcpp::spin(example_Node->get_node_base_interface());
 
 This kind of skill execution abstraction, allows the integration of various different sub-system calls through a unified interface on the CLIPS level. 
 
-#### ROS Launch File
+### ROS Launch File
 To launch your agent, you need to create a ROS launch file that defines the CX nodes that you want to launch and their launch arguments. To coordinate the startup, the a `cx_bringup` node is used. The bringup concept of ROS allows programmers to set up a state machine that allows for proper sequencing of the startup of nodes based on their dependencies.
 
 Launch files are placed in  `cx_bringup/launch/<launch-file>` and follow the following structure:
