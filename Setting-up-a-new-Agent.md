@@ -11,7 +11,7 @@ When setting up a new agent in the ROS CX, we need to follow a sequence of steps
 - Create the CLIPS files that describe your actual agent behaviour
 - Implement skills and define the action mappings to be used
 
-## 1 Agent Package Setup
+## Agent Package Setup
 
 ### Initial Package Setup
 
@@ -31,7 +31,7 @@ install(DIRECTORY tutorial-agent launch params DESTINATION share/${PROJECT_NAME}
 
 This installs the important directories in the share directory.
 
-### 1.2 Configuration files
+### Configuration files
 
 Now, let's add a basic configuration files in the `~/tutorial_ws/src/cx_tutorial_agent/params` directory. 
 
@@ -109,7 +109,7 @@ In this tutorial, we will utilize two features:
 Notice that features are defined two times. First there is a `clips_features_list`, and then there is `clips_features` which again has the names of all features. The reason for this structure is a technicality within ROS2 configurations that we have to adhere to. It is important that you enter the features that you want to load in both places.
 
 We have now completed a basic configuration of our agent. However, we need a launch file to start all of the ROS2 components first. 
-## 2 Launch File
+## Launch File
 
 To launch the CLIPS Executive, we will create a launch file `agent.launch.py` in `~/tutorial_ws/src/cx_tutorial_agent/launch/`.
 
@@ -222,7 +222,7 @@ ros2 launch cx_tutorial_agent agent.launch.py
 
 Implementing some basic behaviours will be the main content of the following session.
 
-##  3 Agent
+##  Agent
 
 We can now start building our tutorial agent, which will show you the basics of how you can use CLIPS to model your desired behaviour and how you interact with some of the core features (remember: features are just like plugins for extending the capabilities of CLIPS).
 
