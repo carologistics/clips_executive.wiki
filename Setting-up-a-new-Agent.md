@@ -67,18 +67,18 @@ clips_executive:
     unwatch_facts: ["time"]
     unwatch_rules: ["time-retract"]
 
-	# Add core CLIPS code for basic CX functionality
-	init:
-		- name: clips-executive
-		  files:
-          - core/plan.clp
-          - core/goal.clp
-          - core/domain.clp
-          - core/skills.clp
-          - core/worldmodel.clp
-          - core/wm-config.clp
-          - core/wm-domain-sync.clp
-			  
+    # Add core CLIPS code for basic CX functionality
+    init:
+     - name: clips-executive
+       files:
+        - core/plan.clp
+        - core/goal.clp
+        - core/domain.clp
+        - core/skills.clp
+        - core/worldmodel.clp
+        - core/wm-config.clp
+        - core/wm-domain-sync.clp
+
 ```
 
 We have set the refresh rate of the CLIPS environment and unwatched some information regarding the time, as this would clutter our logs without much additional information. 
