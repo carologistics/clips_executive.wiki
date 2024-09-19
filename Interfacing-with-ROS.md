@@ -1,6 +1,8 @@
 # cx_ros_comm_gen
-TODO: Sync this with README of package?!
 This package offers a convenient generator that allows to interface with ros nodes via messages, services and action clients/servers.
+
+
+TODO: Sync this with README of package?!
 
 ## Usage
 The usage involves a few steps:
