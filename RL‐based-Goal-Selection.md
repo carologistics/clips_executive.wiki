@@ -13,3 +13,11 @@ To create a new RL agent, one can largely follow the [tutorial on setting up a r
 
 The RL agent employs invalid action masking, filtering out all goals not executable in the current state. For that, it needs to be ensured that each goal fact's `is-executable` slot is set accordingly. This can be done by adding a rule for each goal checking if the goal's preconditions in the domain are fulfilled and setting the slot value to TRUE if this is the case. When a new goal has been selected all other goals are automatically set back to FALSE so that the custom executability rules can check the new state again.
 
+## Game Reset
+
+
+
+# Training the Agent
+
+# Executing the Agent
+(COMING SOON)
