@@ -18,6 +18,47 @@ The RL agent employs invalid action masking, filtering out all goals not executa
 During training, the environment needs to be reset at the end of each episode. For that, a well-defined initial state must be set which is done by calling `(save-facts reset-save)` **right after** loading all initial domain facts and objects. The saved fact-base is then loaded during each environment reset.\
 To trigger the reset, the `rl-episode-end` fact must be asserted which features a `success` slot indicating if the episode reached a desired state (possible values: TRUE or FALSE).
 
+## CXRL Config
+
+As the underlying multi-robot maskable PPO agent takes a lot of parameters, a config file is needed which sets parameters for the CXRL Node. In the following such a file is shown and the different components are explained:
+```yaml
+cxrl_node/<NODE NAME IN LAUNCHFILE>:
+  ros__parameters:
+    package_dir: "cxrl_ws/src/cx_reinforcement_learning/cx_reinforcement_learning" #Path to cx_reinforcement_learning package
+
+    agent_name: "TestAgent" # Name with which the agent will be saved/loaded
+    rl_mode: "TRAINING" # RL-Mode, either "TRAINING", "EVALUATION" or "EXECUTION"
+    number_of_robots: 1 
+
+    training:
+      retraining: false # if true, existing agent will be trained further; if false, a new agent will be generated
+      max_episodes: 500 # maximum number of episodes per training session
+      timesteps: 100000000 # maximum number of timesteps per training session
+
+    env:
+      entrypoint: <REFERENCE TO CUSTOM ENVIRONMENT CLASS>
+
+    model:
+      learning_rate: 0.0003 
+      gamma: 0.99
+      gae_lambda: 0.95
+      ent_coef: 0.0
+      vf_coef: 0.5
+      max_grad_norm: 0.5
+      batch_size: 64
+      n_steps: 50
+      seed: 42
+      verbose: 1
+      n_robots: 1
+      time_based: false
+      n_time: 300
+      deadzone: 5
+      wait_for_all_robots: false
+
+    
+```
+
+
 # Training the Agent
 
 # Executing the Agent
