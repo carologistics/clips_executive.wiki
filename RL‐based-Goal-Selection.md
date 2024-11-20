@@ -49,11 +49,10 @@ cxrl_node/<NODE NAME IN LAUNCHFILE>:
       n_steps: 50
       seed: 42
       verbose: 1
-      n_robots: 1
-      time_based: false
+      time_based: false # For now keep at false
       n_time: 300
       deadzone: 5
-      wait_for_all_robots: false
+      wait_for_all_robots: false # Wait for all robots to finish their goal before updating the policy
 
     
 ```
