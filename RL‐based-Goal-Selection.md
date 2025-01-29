@@ -156,9 +156,6 @@ cxrl_node/custom_agent_rl_node:
       n_steps: 50
       seed: 42
       verbose: 1
-      time_based: false # For now keep at false
-      n_time: 300
-      deadzone: 5
       wait_for_all_robots: false # Wait for all robots to finish their goal before updating the policy
 ```
 In this tutorial it is assumed that the config is saved as `rl-config.yaml` in the `params` folder of the custom agent's package.
